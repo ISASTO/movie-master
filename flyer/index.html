@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#120c08">
+    <meta name="description" content="Print the official Movie Master flyer and help spread the word.">
+    <meta property="og:title" content="The Official Movie Master Flyer">
+    <meta property="og:site_name" content="Movie Master">
+    <meta property="og:description" content="Print the official Movie Master flyer and help spread the word.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://moviemaster.vip/flyer/">
+    <meta property="og:image" content="https://moviemaster.vip/assets/images/movie-master-flyer.webp">
+    <link rel="canonical" href="https://moviemaster.vip/flyer/">
+    <title>The Official Movie Master Flyer | Movie Master</title>
+    <link rel="icon" href="/assets/images/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-192.png">
+    <link rel="preload" href="../assets/fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+      @font-face {
+        font-family: "Alfa Movie";
+        src: url("../assets/fonts/alfa-slab-one-400.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Futura Web";
+        src: url("../assets/fonts/jost-400.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Futura Web";
+        src: url("../assets/fonts/jost-800.woff2") format("woff2");
+        font-weight: 800;
+        font-display: swap;
+      }
+
+      :root {
+        --ink: #120c08;
+        --gold: #e3a10b;
+        --gold-bright: #ffd15c;
+        --gold-dark: #914800;
+        --paper: #d4c2a1;
+        --white: #f5eddf;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 50% 0, rgba(255, 184, 0, 0.18), transparent 45%),
+          #080706;
+        color: var(--white);
+        font-family: "Futura Web", "Futura", "Trebuchet MS", sans-serif;
+        text-align: center;
+      }
+
+      .flyer-page {
+        width: min(100% - 32px, 760px);
+        margin: 0 auto;
+        padding: 36px 0 56px;
+      }
+
+      .flyer-eyebrow {
+        margin: 0 0 8px;
+        color: var(--gold);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--gold-bright);
+        font-family: "Alfa Movie", Georgia, serif;
+        font-size: clamp(1.7rem, 5vw, 2.6rem);
+        font-weight: 400;
+        line-height: 1.05;
+        text-shadow: 3px 3px 0 var(--gold-dark);
+      }
+
+      .flyer-lead {
+        max-width: 34rem;
+        margin: 14px auto 24px;
+        color: var(--paper);
+        line-height: 1.5;
+        text-wrap: pretty; /* avoid a lone word on the last line */
+      }
+
+      .flyer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .flyer-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 22px;
+        border: 3px solid var(--ink);
+        background: linear-gradient(135deg, #f3b617, #ffd463 48%, #dd8c04);
+        box-shadow: 5px 5px 0 #6f3800;
+        color: var(--ink);
+        cursor: pointer;
+        font: 800 1rem/1 "Futura Web", sans-serif;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+      }
+
+      .flyer-button.secondary {
+        background: var(--paper);
+      }
+
+      .flyer-button:hover,
+      .flyer-button:focus-visible {
+        filter: brightness(1.08);
+        box-shadow: 7px 8px 0 #6f3800;
+        transform: translateY(-2px);
+      }
+
+      .flyer-button:focus-visible {
+        outline: 3px solid var(--gold-bright);
+        outline-offset: 4px;
+      }
+
+      .flyer-sheet {
+        margin: 0;
+        padding: 0;
+        border: 3px solid var(--gold);
+        background: #fff;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 9px 9px 0 rgba(227, 161, 11, 0.25);
+      }
+
+      .flyer-sheet img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .flyer-back {
+        display: inline-block;
+        margin-top: 28px;
+        color: var(--gold-bright);
+        font-weight: 800;
+        text-underline-offset: 3px;
+      }
+
+      /* Print only the flyer, filling one letter-size page. */
+      @page {
+        size: letter portrait;
+        margin: 0.25in;
+      }
+
+      @media print {
+        body { background: #fff; min-height: 0; }
+        .flyer-page { width: auto; margin: 0; padding: 0; }
+        .flyer-page > :not(.flyer-sheet) { display: none !important; }
+        .flyer-sheet { border: 0; box-shadow: none; break-inside: avoid; }
+        .flyer-sheet img {
+          width: auto;
+          max-width: 100%;
+          max-height: 10.45in;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="flyer-page">
+      <p class="flyer-eyebrow">★★★★★ OFFICIALLY AUTHORIZED ★★★★★</p>
+      <h1>THE OFFICIAL MOVIE MASTER FLYER</h1>
+      <p class="flyer-lead">
+        Print it out and post it wherever you can. Bulletin boards, coffee
+        shops, libraries, bathroom stalls, telephone poles. The more people
+        you can get it in front of, the&nbsp;better.
+      </p>
+
+      <div class="flyer-actions">
+        <button class="flyer-button" type="button" id="print-flyer">
+          <span aria-hidden="true">🖨️</span> PRINT THE FLYER
+        </button>
+        <a class="flyer-button secondary" href="../assets/images/movie-master-flyer.webp" download="movie-master-flyer.webp">
+          DOWNLOAD IMAGE
+        </a>
+      </div>
+
+      <figure class="flyer-sheet">
+        <img
+          src="../assets/images/movie-master-flyer.webp"
+          width="1545"
+          height="2000"
+          alt="The Movie Master flyer: Do you like watching movies but you can never decide what to watch? Let the Movie Master decide. For only five dollars, get a personalized list of five outstanding movie recommendations. Scan the QR code or visit www.moviemaster.vip."
+        >
+      </figure>
+
+      <a class="flyer-back" href="../">← Back to the Movie Master</a>
+    </main>
+
+    <script>
+      document.getElementById("print-flyer").addEventListener("click", () => window.print());
+    </script>
+  </body>
+</html>
